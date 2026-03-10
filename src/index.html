@@ -3,11 +3,86 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Miami</title>
+    <title>Weather App</title>
     <link rel="stylesheet" href="./styles/main.scss">
     <script src="scripts/main.js" defer></script>
   </head>
   <body>
-    <h1>Landing Page</h1>
+    <main class="app">
+      <section class="weather">
+        <h1 class="weather__title">Weather app</h1>
+
+        <form class="weather__form" id="weatherForm">
+          <label class="weather__label" for="cityInput">City</label>
+          <div class="weather__controls">
+            <input
+              class="weather__input"
+              id="cityInput"
+              name="city"
+              type="text"
+              placeholder="Type a city name..."
+              autocomplete="off"
+              required
+            >
+            <button class="weather__button" type="submit">Search</button>
+          </div>
+        </form>
+
+        <button
+          class="weather__button weather__button--ghost"
+          id="locationButton"
+          type="button"
+        >
+          Use my location
+        </button>
+
+        <p
+          class="weather__status"
+          id="statusMessage"
+          role="status"
+          aria-live="polite"
+        ></p>
+
+        <article
+          class="weather__card weather__card--hidden"
+          id="weatherCard"
+          aria-live="polite"
+        >
+          <div class="weather__headline">
+            <h2 class="weather__city" id="cityName"></h2>
+            <p class="weather__description" id="weatherDescription"></p>
+          </div>
+
+          <div class="weather__temperature-row">
+            <p
+              class="weather__icon"
+              id="weatherIcon"
+              aria-hidden="true"
+            ></p>
+            <p class="weather__temperature">
+              <span id="temperatureValue"></span>
+              <span class="weather__unit">°C</span>
+            </p>
+          </div>
+
+          <dl class="weather__details">
+            <div class="weather__detail-item">
+              <dt>Feels like</dt>
+              <dd id="feelsLikeValue"></dd>
+            </div>
+
+            <div class="weather__detail-item">
+              <dt>Humidity</dt>
+              <dd id="humidityValue"></dd>
+            </div>
+
+            <div class="weather__detail-item">
+              <dt>Wind</dt>
+              <dd id="windValue"></dd>
+            </div>
+          </dl>
+        </article>
+      </section>
+    </main>
   </body>
 </html>
